@@ -1,0 +1,72 @@
+<section class="hero pipeline">
+  <div class="intro">
+    <h1>The pipeline</h1>
+    <p>{{pipelineIntro}}</p>
+  </div>
+
+  <div class="controls">
+    <h2 id="try">Send a change through</h2>
+    <div class="buttons" role="group" aria-labelledby="try">
+      {{{changeButtons}}}
+    </div>
+    <p class="result" role="status">{{firstResult}}</p>
+  </div>
+
+  <div class="pipe">
+    <svg class="wide" viewBox="0 0 1200 660" aria-hidden="true">
+      <path
+        class="shadow"
+        d="M1090-300V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
+      />
+      <path
+        class="tube"
+        d="M1090-300V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
+      />
+      <path
+        class="shine"
+        d="M1090-300V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
+      />
+      <circle class="ball" r="19" cx="1130" cy="510" />
+      <g class="joints">
+        <rect x="774" y="262" width="32" height="76" rx="8" />
+        <rect x="414" y="262" width="32" height="76" rx="8" />
+        <rect x="334" y="472" width="32" height="76" rx="8" />
+        <rect x="644" y="472" width="32" height="76" rx="8" />
+        <rect x="954" y="472" width="32" height="76" rx="8" />
+      </g>
+    </svg>
+    <svg class="tall" viewBox="0 0 130 640" aria-hidden="true">
+      <path
+        class="shadow"
+        d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
+      />
+      <path
+        class="tube"
+        d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
+      />
+      <path
+        class="shine"
+        d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
+      />
+      <circle class="ball" r="14" cx="45" cy="610" />
+      <ellipse class="mouth" cx="45" cy="12" rx="21" ry="8" />
+      <g class="joints">
+        <rect x="17" y="49" width="56" height="22" rx="6" />
+        <rect x="57" y="169" width="56" height="22" rx="6" />
+        <rect x="17" y="289" width="56" height="22" rx="6" />
+        <rect x="57" y="409" width="56" height="22" rx="6" />
+        <rect x="17" y="529" width="56" height="22" rx="6" />
+      </g>
+    </svg>
+    <ol class="stages">
+      {{{stageItems}}}
+    </ol>
+  </div>
+</section>
+
+<section class="principles">
+  <h2>What the pipe is for</h2>
+  <ul>
+    {{{principleItems}}}
+  </ul>
+</section>

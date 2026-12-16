@@ -2,19 +2,36 @@
 
 [![Pipeline](https://github.com/plasmapotato/plasmapotato.github.io/actions/workflows/pipeline.yml/badge.svg)](https://github.com/plasmapotato/plasmapotato.github.io/actions/workflows/pipeline.yml)
 
-A personal website that shows visitors the CI/CD pipeline that publishes it: <https://plasmapotato.github.io>
+Projects by Benjamin Dinh, on a site that is a project too: <https://plasmapotato.github.io>
 
 ## The pipeline
 
 | Stage        | What it proves                                                      | Pull request | `main` |
 | ------------ | ------------------------------------------------------------------- | ------------ | ------ |
-| Check        | Formatting, valid HTML, unit tests                                  | Yes          | Yes    |
-| Build        | The site builds and every internal link works                       | Yes          | Yes    |
+| Check        | Formatting and unit tests                                           | Yes          | Yes    |
+| Build        | The site builds, with valid HTML and working internal links         | Yes          | Yes    |
 | Browser test | It works and is accessible on phone and desktop, in light and dark  | Yes          | Yes    |
 | Deploy       | Publishes the package the browser tests used, without rebuilding it |              | Yes    |
 | Smoke test   | The public site is serving the commit that was just deployed        |              | Yes    |
 
 It is all in [`pipeline.yml`](.github/workflows/pipeline.yml).
+
+## The glow experiment
+
+The contact buttons light up after a delay, and a Bayesian A/B test keeps adjusting that delay.
+
+| Part                                     | Language   | What it does                                                                         |
+| ---------------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
+| [`services/glow`](services/glow)         | Rust, SQL  | Counts anonymous totals and decides when to move. Runs on Cloudflare Workers with D1 |
+| [`analysis`](analysis)                   | Python     | Checks the maths independently, simulates the rules, reports on real totals          |
+| [`src/contact.js`](src/contact.js)       | JavaScript | The buttons, the glow and the comparison                                             |
+| [`src/experiment.js`](src/experiment.js) | JavaScript | The simulator on the explainer page                                                  |
+
+All of them are tested against [the same cases](services/glow/fixtures/cases.json), in
+[`experiment.yml`](.github/workflows/experiment.yml) and the main pipeline.
+
+The site only counts anything once `experimentUrl` in [`content/site.json`](content/site.json) points
+at the deployed service. Anyone can send it made-up clicks, so treat the result as a demonstration.
 
 ## Making a change
 

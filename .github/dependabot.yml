@@ -15,3 +15,10 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: cargo
+    directory: /services/glow
+    schedule:
+      interval: monthly
+    groups:
+      cargo:
+        patterns: ["*"]

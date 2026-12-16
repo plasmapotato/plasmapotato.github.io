@@ -1,0 +1,158 @@
+<section class="hero lab">
+  <div class="intro">
+    <h1>The glow experiment</h1>
+    <p>
+      The contact buttons on this site light up after a while. Nobody knows the
+      best moment, so the site is working it out from what visitors do.
+    </p>
+    <p class="now">{{countingStatus}}</p>
+  </div>
+  <div class="sim">
+    <h2>Try it with made-up visitors</h2>
+    <p>
+      Pick what’s secretly true, then send visitors in. The test has to find out
+      for itself.
+    </p>
+    <div class="buttons" role="group" aria-label="What is secretly true">
+      <button type="button" aria-pressed="true" data-truth="earlier">
+        Earlier works better
+      </button>
+      <button type="button" aria-pressed="false" data-truth="later">
+        45 seconds is best
+      </button>
+      <button type="button" aria-pressed="false" data-truth="none">
+        It makes no difference
+      </button>
+    </div>
+    <div class="track" aria-hidden="true">
+      <span class="estimate"></span>
+      <ol>
+        <li>10 s</li>
+        <li>20 s</li>
+        <li>30 s</li>
+        <li>40 s</li>
+        <li>50 s</li>
+        <li>60 s</li>
+      </ol>
+    </div>
+    <p class="belief" role="status"></p>
+    <figure>
+      <figcaption>Likely share of visitors who click</figcaption>
+      <svg viewBox="0 0 800 192" aria-hidden="true">
+        <path class="early" />
+        <path class="late" />
+        <path class="base" d="M0 190H800" />
+      </svg>
+      <ol class="ticks" aria-hidden="true">
+        <li>0%</li>
+        <li>10%</li>
+        <li>20%</li>
+        <li>30%</li>
+      </ol>
+    </figure>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Glow after</th>
+            <th scope="col">Visitors</th>
+            <th scope="col">Clicks</th>
+            <th scope="col">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="early"></tr>
+          <tr class="late"></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="buttons">
+      <button type="button" data-send="1">Send 1 visitor</button>
+      <button type="button" data-send="100">Send 100</button>
+      <button type="button" data-send="1000">Send 1,000</button>
+      <button type="button" data-reset>Start again</button>
+    </div>
+  </div>
+</section>
+<section class="principles">
+  <h2>How it decides</h2>
+  <ul>
+    <li>
+      <h3>Two versions at a time</h3>
+      <p>
+        The first round is centred on 30 seconds. Each page load gets a glow at
+        25 or 35 seconds, by coin toss.
+      </p>
+    </li>
+    <li>
+      <h3>Only fair comparisons count</h3>
+      <p>
+        A visitor joins once the earlier glow is due and they haven’t clicked
+        yet. People who leave sooner saw no difference, so counting them would
+        only add noise.
+      </p>
+    </li>
+    <li>
+      <h3>Every visitor shifts the belief</h3>
+      <p>
+        Each version’s click rate starts as “could be anything”, a flat Beta
+        distribution. A click or a miss updates it, and the best guess slides
+        towards the likelier winner.
+      </p>
+    </li>
+    <li>
+      <h3>Then the test itself moves</h3>
+      <p>
+        When one version is 98% likely to be better, with at least 200 visitors
+        each, the winner becomes the new centre and a fresh round starts five
+        seconds either side of it.
+      </p>
+    </li>
+    <li>
+      <h3>98%, because luck gets many chances</h3>
+      <p>
+        Checking after every visitor makes false alarms likelier. In simulations
+        with no real difference, a 95% bar and 100 visitors each moved the glow
+        in about 4 runs out of 10. The stricter rule brought that to about 2 in
+        10 over 2,000 visitors. Later rounds can undo a wrong move.
+      </p>
+    </li>
+    <li>
+      <h3>What it can’t tell</h3>
+      <p>
+        It finds the timing that gets more clicks, not better conversations.
+        Five seconds may hardly matter, so the answer could take thousands of
+        visitors. With no IDs, someone who comes back counts again.
+      </p>
+    </li>
+  </ul>
+</section>
+<section class="about">
+  <h2>What it’s made of</h2>
+  <ul class="parts">
+    <li>
+      <a href="https://github.com/{{repo}}/tree/main/services/glow/src">Rust</a>
+      counts the clicks and updates the belief
+    </li>
+    <li>
+      <a href="https://github.com/{{repo}}/tree/main/services/glow/migrations"
+        >SQL</a
+      >
+      keeps the totals, with no row for any visitor
+    </li>
+    <li>
+      <a href="https://github.com/{{repo}}/tree/main/analysis">Python</a> checks
+      the maths another way and runs the simulations
+    </li>
+    <li>
+      <a href="https://github.com/{{repo}}/blob/main/src/contact.js"
+        >JavaScript</a
+      >
+      lights the buttons and draws this page
+    </li>
+  </ul>
+  <p>
+    All three versions of the maths have to agree on the same test cases. No
+    visitor is tracked: here’s the <a href="/privacy.html">privacy page</a>.
+  </p>
+</section>

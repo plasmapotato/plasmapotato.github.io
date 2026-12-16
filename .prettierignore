@@ -3,3 +3,7 @@ package-lock.json
 test-results/
 playwright-report/
 .claude/
+services/glow/target/
+services/glow/build/
+.wrangler/
+dist-sample/

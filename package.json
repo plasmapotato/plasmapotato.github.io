@@ -8,10 +8,10 @@
     "node": ">=24.8.0"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && html-validate \"dist/**/*.html\"",
     "start": "npm run build && node scripts/serve.mjs",
     "format": "prettier --write .",
-    "check": "prettier --check . && html-validate \"src/**/*.html\" && node --test test/*.test.mjs",
+    "check": "prettier --check . && node --test test/*.test.mjs",
     "test:browser": "playwright test"
   },
   "devDependencies": {

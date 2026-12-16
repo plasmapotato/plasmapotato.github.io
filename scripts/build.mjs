@@ -94,19 +94,64 @@ export async function brokenLinks(directory) {
   return broken;
 }
 
+const tags = (names) =>
+  `<ul class="tags">${names.map((n) => `<li>${escape(n)}</li>`).join("")}</ul>`;
+
+function projectGroups(projects) {
+  return [...Map.groupBy(projects, ({ group }) => group)]
+    .map(
+      ([group, items]) =>
+        `<section class="projects"><h2>${escape(group)}</h2><ul>${items
+          .map(
+            ({ title, art, text, tags: names, link, linkText }) =>
+              `<li><img src="/art/${escape(art)}.svg" alt="" width="480" height="280">` +
+              `<h3>${escape(title)}</h3><p>${escape(text)}</p>${tags(names)}` +
+              (link
+                ? `<a href="${escape(link)}">${escape(linkText)}</a>`
+                : "") +
+              "</li>",
+          )
+          .join("")}</ul></section>`,
+    )
+    .join("");
+}
+
+/** No button without something to copy. With neither, pages leave the contact bar out. */
+const contactButton = (channel, value) =>
+  value
+    ? `<button type="button" data-channel="${channel}" data-value="${escape(value)}">${channel === "email" ? "Email" : "Phone"} <span>${escape(value)}</span></button>`
+    : "";
+
 export async function build({
   out = path.join(root, "dist"),
   release = releaseInfo(),
+  experimentUrl = process.env.EXPERIMENT_URL,
+  contact,
 } = {}) {
   const site = JSON.parse(
     await readFile(path.join(root, "content/site.json"), "utf8"),
   );
+  const experiment = experimentUrl ?? site.experimentUrl;
+  const { email, phone } = contact ?? site.contact;
+  const reachable = Boolean(email || phone);
   const values = {
     ...site,
     repo: release.repo,
     owner: release.repo.split("/")[0],
     runId: release.runId,
     release: releaseLine(release),
+    experimentUrl: experiment,
+    experimentOrigin: experiment && new URL(experiment).origin,
+    countingStatus: !reachable
+      ? "The experiment hasn’t started, because the contact buttons aren’t on the site yet. Nothing is counted."
+      : experiment
+        ? "The experiment is running."
+        : "The counter isn’t switched on yet. For now nothing is counted, and the buttons light up after 30 seconds for everyone.",
+    reachMe: reachable ? "with the buttons below" : "through GitHub",
+    contactButtons:
+      contactButton("email", email) + contactButton("phone", phone),
+    projectGroups: projectGroups(site.projects),
+    aboutText: site.about.map((text) => `<p>${escape(text)}</p>`).join(""),
     firstResult: site.changes[0].result,
     changeButtons: site.changes
       .map(
@@ -130,16 +175,44 @@ export async function build({
 
   await rm(out, { recursive: true, force: true });
   await mkdir(path.join(out, "fonts"), { recursive: true });
+  const layout = await readFile(path.join(root, "src/_layout.html"), "utf8");
+  const contactBar = reachable
+    ? render(
+        await readFile(path.join(root, "src/_contact.html"), "utf8"),
+        values,
+      )
+    : "";
+  const contactScript = reachable
+    ? `<script type="module" src="/contact.js"></script>`
+    : "";
+  for (const [file, { title, description, script }] of Object.entries(
+    site.pages,
+  )) {
+    const body = render(
+      await readFile(path.join(root, "src", file), "utf8"),
+      values,
+    );
+    const pageScript = script
+      ? `<script type="module" src="${escape(script)}"></script>`
+      : "";
+    await writeFile(
+      path.join(out, file),
+      render(layout, {
+        ...values,
+        title,
+        description,
+        pageScript,
+        contactScript,
+        contactBar,
+        body,
+      }).replace(/[ \t]+$/gm, ""),
+    );
+  }
   for (const file of await readdir(path.join(root, "src"))) {
-    const from = path.join(root, "src", file);
-    if (file.endsWith(".html")) {
-      await writeFile(
-        path.join(out, file),
-        render(await readFile(from, "utf8"), values),
-      );
-    } else {
-      await cp(from, path.join(out, file));
-    }
+    if (file.endsWith(".html")) continue;
+    await cp(path.join(root, "src", file), path.join(out, file), {
+      recursive: true,
+    });
   }
   for (const font of FONTS) {
     await cp(
