@@ -99,6 +99,32 @@ for (const path of [
   }
 }
 
+test("the puzzle plays, pauses, and stays still for people who prefer less motion", async ({
+  page,
+}) => {
+  const piece = page.locator(".puzzle .piece");
+  const position = () => piece.getAttribute("transform");
+  const settled = async () => {
+    const before = await position();
+    await page.waitForTimeout(300);
+    return before === (await position());
+  };
+  await page.goto("/");
+  const button = page.locator(".puzzle button");
+  await button.scrollIntoViewIfNeeded();
+  const first = await position();
+  await expect.poll(position).not.toBe(first);
+  await button.click();
+  await expect(button).toHaveText("Play");
+  expect(await settled()).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(button).toHaveText("Play");
+  await expect(piece).toBeVisible();
+  expect(await settled()).toBe(true);
+});
+
 test("a bad change stops at the right stage", async ({ page }) => {
   await page.goto("/pipeline.html");
   const time = page.getByText("Passed in 21 s");

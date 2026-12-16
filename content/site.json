@@ -8,7 +8,7 @@
     "index.html": {
       "title": "Bendi: projects by Benjamin Dinh",
       "description": "Projects by Benjamin Dinh, a software and UI/UX engineer in Utrecht.",
-      "script": null
+      "script": "/puzzle.js"
     },
     "pipeline.html": {
       "title": "The pipeline behind this site",
