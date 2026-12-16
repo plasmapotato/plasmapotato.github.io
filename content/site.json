@@ -3,7 +3,7 @@
   "fullName": "Benjamin Dinh",
   "intro": "I’m Benjamin Dinh, a software and UI/UX engineer in Utrecht. I enjoy learning new things to become the missing puzzle piece.",
   "contact": { "email": "bendi.business@pm.me", "phone": "" },
-  "experimentUrl": "",
+  "experimentUrl": "https://bendi-glow.bendi-counter.workers.dev",
   "pages": {
     "index.html": {
       "title": "Bendi: projects by Benjamin Dinh",
