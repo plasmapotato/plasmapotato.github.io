@@ -31,8 +31,8 @@ All of them are tested against [the same cases](services/glow/fixtures/cases.jso
 [`experiment.yml`](.github/workflows/experiment.yml) and the main pipeline.
 
 The site finds the service through `experimentUrl` in [`content/site.json`](content/site.json). Leave it
-empty to switch counting off. The service is deployed by hand, from `services/glow`, with
-`npx wrangler deploy`. Anyone can send it made-up clicks, so treat the result as a demonstration.
+empty to switch counting off. When a change reaches `main`, [`experiment.yml`](.github/workflows/experiment.yml) tests the
+service, deploys that same build, and checks the live version. Anyone can send it made-up clicks, so treat the result as a demonstration.
 
 ## Making a change
 

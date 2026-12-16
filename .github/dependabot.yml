@@ -8,6 +8,10 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /services/glow
+    schedule:
+      interval: monthly
   - package-ecosystem: github-actions
     directory: /
     schedule:
