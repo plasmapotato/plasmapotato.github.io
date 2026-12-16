@@ -5,6 +5,8 @@ import { build } from "../scripts/build.mjs";
 
 const contact = { email: "someone@example.com", phone: "+31 20 555 0100" };
 const out = path.resolve(import.meta.dirname, "../dist-sample");
-process.env.SITE = path.basename(await build({ out, contact }));
+process.env.SITE = path.basename(
+  await build({ out, contact, experimentUrl: "" }),
+);
 process.env.PORT = "4174";
 await import("../scripts/serve.mjs");

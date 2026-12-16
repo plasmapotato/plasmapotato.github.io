@@ -25,6 +25,15 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://api.github.com/**", (route) =>
     route.fulfill({ json: { jobs } }),
   );
+  // And for the real counter, so test runs never end up in its totals.
+  await page.route(
+    ({ hostname }) => hostname.endsWith(".workers.dev"),
+    (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*" },
+        json: { round: 1, delays: [25, 35], estimate: 30 },
+      }),
+  );
 });
 
 /** Points the built page at a stand-in counting service, and collects what it is sent. */
