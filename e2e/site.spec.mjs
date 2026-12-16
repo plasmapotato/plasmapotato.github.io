@@ -115,12 +115,12 @@ test("the puzzle plays, pauses, and stays still for people who prefer less motio
   const first = await position();
   await expect.poll(position).not.toBe(first);
   await button.click();
-  await expect(button).toHaveText("Play");
+  await expect(button).toHaveAccessibleName("Play animation");
   expect(await settled()).toBe(true);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  await expect(button).toHaveText("Play");
+  await expect(button).toHaveAccessibleName("Play animation");
   await expect(piece).toBeVisible();
   expect(await settled()).toBe(true);
 });

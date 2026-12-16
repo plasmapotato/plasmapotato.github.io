@@ -477,7 +477,7 @@ body:has(.home) header :focus-visible,
   width: min(100% - 2 * var(--gutter), 420px);
   margin: 0 auto;
 }
-.puzzle svg {
+.puzzle > svg {
   display: block;
   width: 100%;
   overflow: visible;
@@ -491,11 +491,25 @@ body:has(.home) header :focus-visible,
   stroke-linecap: round;
 }
 .puzzle button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   position: absolute;
   right: var(--gutter);
   bottom: 24px;
   border-color: var(--ink);
   color: var(--ink);
+}
+.puzzle button[hidden] {
+  display: none;
+}
+.puzzle button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentcolor;
 }
 .puzzle button:hover {
   background: var(--ink);

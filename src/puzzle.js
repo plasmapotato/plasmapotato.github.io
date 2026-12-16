@@ -82,6 +82,7 @@ const root = document.querySelector(".puzzle");
 const hero = root.closest(".hero");
 const svg = root.querySelector("svg");
 const button = root.querySelector("button");
+const symbol = button.querySelector("path");
 const part = (name) => svg.querySelector(`.${name}`);
 const [opening, floor, piece] = ["opening", "floor", "piece"].map(part);
 
@@ -284,7 +285,14 @@ function update() {
   cancelAnimationFrame(frame);
   last = null;
   if (playing && visible) frame = requestAnimationFrame(step);
-  button.textContent = playing ? "Pause" : "Play";
+  button.setAttribute(
+    "aria-label",
+    playing ? "Pause animation" : "Play animation",
+  );
+  symbol.setAttribute(
+    "d",
+    playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z",
+  );
 }
 
 button.addEventListener("click", () => {
