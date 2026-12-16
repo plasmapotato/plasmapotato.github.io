@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com {{experimentOrigin}}; base-uri 'none'; form-action 'none'"
+    />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#1f3fe0" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/unbounded.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    {{{contactScript}}} {{{pageScript}}}
+  </head>
+  <body
+    data-repo="{{repo}}"
+    data-run="{{runId}}"
+    data-experiment="{{experimentUrl}}"
+  >
+    <header>
+      <nav aria-label="Main">
+        <a href="/">Bendi</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+      </nav>
+    </header>
+    <main>{{{body}}}</main>
+    <footer>
+      <p>{{{release}}}</p>
+      <p>
+        <a href="/pipeline.html">How it got here</a>
+        <a href="/privacy.html">Privacy</a>
+      </p>
+    </footer>
+    {{{contactBar}}}
+  </body>
+</html>

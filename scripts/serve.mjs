@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 
-const dist = path.resolve(import.meta.dirname, "../dist");
+const dist = path.resolve(
+  import.meta.dirname,
+  "..",
+  process.env.SITE || "dist",
+);
 const port = Number(process.env.PORT || 4173);
 const types = {
   ".html": "text/html; charset=utf-8",

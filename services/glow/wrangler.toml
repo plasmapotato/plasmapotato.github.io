@@ -1,0 +1,19 @@
+name = "bendi-glow"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "worker-build --release"
+
+[vars]
+ALLOWED_ORIGIN = "https://plasmapotato.github.io"
+
+# Requests are not logged.
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bendi-glow"
+# Replaced with the real id once the Cloudflare database exists.
+database_id = "00000000-0000-0000-0000-000000000000"

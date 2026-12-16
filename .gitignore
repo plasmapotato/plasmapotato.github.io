@@ -4,3 +4,8 @@ test-results/
 playwright-report/
 .DS_Store
 .claude/
+target/
+build/
+.wrangler/
+__pycache__/
+dist-sample/

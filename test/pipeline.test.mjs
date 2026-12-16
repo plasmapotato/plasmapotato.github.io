@@ -26,10 +26,9 @@ test("every file the page points to exists", async () => {
     await access(new URL(`../${file}`, import.meta.url));
 });
 
-test("outside actions are pinned to exact commits", () => {
-  const uses = [...workflow.matchAll(/uses: (\S+)/g)].map(
-    ([, action]) => action,
-  );
+test("outside actions are pinned to exact commits", async () => {
+  const all = workflow + (await read(".github/workflows/experiment.yml"));
+  const uses = [...all.matchAll(/uses: (\S+)/g)].map(([, action]) => action);
   assert.ok(uses.length > 0);
   for (const action of uses) assert.match(action, /@[0-9a-f]{40}$/);
 });

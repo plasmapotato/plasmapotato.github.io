@@ -1,116 +1,35 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"
+<section class="hero home">
+  <div class="intro">
+    <h1>{{name}}</h1>
+    <p>{{intro}}</p>
+  </div>
+  <svg viewBox="0 0 600 480" aria-hidden="true">
+    <path
+      class="shadow"
+      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
     />
-    <title>{{name}}</title>
-    <meta name="description" content="{{description}}" />
-    <meta name="theme-color" content="#1f3fe0" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/fonts/unbounded.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+    <path
+      class="tube"
+      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
     />
-    <link rel="stylesheet" href="/styles.css" />
-    <script type="module" src="/main.js"></script>
-  </head>
-  <body data-repo="{{repo}}" data-run="{{runId}}">
-    <main>
-      <section class="hero">
-        <div class="intro">
-          <h1>{{name}}</h1>
-          <p>{{intro}}</p>
-        </div>
-
-        <div class="controls">
-          <h2 id="try">Send a change through</h2>
-          <div class="buttons" role="group" aria-labelledby="try">
-            {{{changeButtons}}}
-          </div>
-          <p class="result" role="status">{{firstResult}}</p>
-        </div>
-
-        <div class="pipe">
-          <svg class="wide" viewBox="0 0 1200 660" aria-hidden="true">
-            <path
-              class="shadow"
-              d="M1090-60V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
-            />
-            <path
-              class="tube"
-              d="M1090-60V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
-            />
-            <path
-              class="shine"
-              d="M1090-60V195a105 105 0 0 1-105 105H255a105 105 0 0 0 0 210H3000"
-            />
-            <circle class="ball" r="19" cx="1130" cy="510" />
-            <g class="joints">
-              <rect x="774" y="262" width="32" height="76" rx="8" />
-              <rect x="414" y="262" width="32" height="76" rx="8" />
-              <rect x="334" y="472" width="32" height="76" rx="8" />
-              <rect x="644" y="472" width="32" height="76" rx="8" />
-              <rect x="954" y="472" width="32" height="76" rx="8" />
-            </g>
-          </svg>
-          <svg class="tall" viewBox="0 0 130 640" aria-hidden="true">
-            <path
-              class="shadow"
-              d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
-            />
-            <path
-              class="tube"
-              d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
-            />
-            <path
-              class="shine"
-              d="M45 12V60C45 120 85 120 85 180S45 240 45 300 85 360 85 420 45 480 45 540V700"
-            />
-            <circle class="ball" r="14" cx="45" cy="610" />
-            <ellipse class="mouth" cx="45" cy="12" rx="21" ry="8" />
-            <g class="joints">
-              <rect x="17" y="49" width="56" height="22" rx="6" />
-              <rect x="57" y="169" width="56" height="22" rx="6" />
-              <rect x="17" y="289" width="56" height="22" rx="6" />
-              <rect x="57" y="409" width="56" height="22" rx="6" />
-              <rect x="17" y="529" width="56" height="22" rx="6" />
-            </g>
-          </svg>
-          <ol class="stages">
-            {{{stageItems}}}
-          </ol>
-        </div>
-      </section>
-
-      <section class="release" aria-label="Current release">
-        <p>{{{release}}}</p>
-      </section>
-
-      <section class="principles">
-        <h2>What the pipe is for</h2>
-        <ul>
-          {{{principleItems}}}
-        </ul>
-      </section>
-
-      <section class="elsewhere">
-        <h2>Find {{name}}</h2>
-        <p>
-          This site is the first thing here. Whatever comes next arrives through
-          the same pipe, and you can follow along on GitHub.
-        </p>
-        <p class="links">
-          <a href="https://github.com/{{owner}}">github.com/{{owner}}</a>
-          <a href="https://github.com/{{repo}}">Source for this site</a>
-        </p>
-      </section>
-    </main>
-  </body>
-</html>
+    <path
+      class="shine"
+      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
+    />
+    <circle class="ball" r="19" cx="290" cy="340" />
+    <rect class="cap mouth" x="420" y="-20" width="120" height="34" />
+    <ellipse class="mouth" cx="470" cy="14" rx="28" ry="10" />
+    <g class="joints">
+      <rect x="279" y="142" width="32" height="76" rx="8" />
+      <rect x="344" y="302" width="32" height="76" rx="8" />
+    </g>
+  </svg>
+</section>
+<div id="projects">{{{projectGroups}}}</div>
+<section class="about" id="about">
+  <h2>About me</h2>
+  {{{aboutText}}}
+  <p class="links">
+    <a href="https://github.com/{{owner}}">github.com/{{owner}}</a>
+  </p>
+</section>

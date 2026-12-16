@@ -1,13 +1,102 @@
 {
   "name": "Bendi",
-  "intro": "This website ships itself. Every change has to make it through this pipe before you see it.",
-  "description": "Bendi's personal website, published by the CI/CD pipeline it shows you.",
+  "fullName": "Benjamin Dinh",
+  "intro": "I’m Benjamin Dinh, a software and UI/UX engineer in Utrecht. I enjoy learning new things to become the missing puzzle piece.",
+  "contact": { "email": "bendi.business@pm.me", "phone": "" },
+  "experimentUrl": "",
+  "pages": {
+    "index.html": {
+      "title": "Bendi: projects by Benjamin Dinh",
+      "description": "Projects by Benjamin Dinh, a software and UI/UX engineer in Utrecht.",
+      "script": null
+    },
+    "pipeline.html": {
+      "title": "The pipeline behind this site",
+      "description": "Every change to this site goes through five stages before it is live. Send a bad one through and see where it stops.",
+      "script": "/pipeline.js"
+    },
+    "experiment.html": {
+      "title": "The glow experiment",
+      "description": "How a Bayesian A/B test decides when the contact buttons on this site light up, with a simulator to try.",
+      "script": "/experiment.js"
+    },
+    "privacy.html": {
+      "title": "Privacy",
+      "description": "What this site counts, what it doesn’t, and who to ask.",
+      "script": null
+    },
+    "404.html": {
+      "title": "Page not found",
+      "description": "There is no page at this address.",
+      "script": null
+    }
+  },
+  "projects": [
+    {
+      "group": "On this site",
+      "title": "The glow experiment",
+      "art": "glow",
+      "link": "/experiment.html",
+      "linkText": "See how it works",
+      "text": "When should a contact button light up? An A/B test that updates its belief with every click and moves the answer by itself.",
+      "tags": ["Rust", "SQL", "Python", "JavaScript"]
+    },
+    {
+      "group": "On this site",
+      "title": "The pipeline",
+      "art": "pipe",
+      "link": "/pipeline.html",
+      "linkText": "Send a change through",
+      "text": "The five stages every change to this site has to survive. You can send a bad one through and watch it get stopped.",
+      "tags": ["GitHub Actions", "JavaScript", "Playwright"]
+    },
+    {
+      "group": "At Naya, 2022 to 2026",
+      "title": "Naya Core",
+      "art": "core",
+      "text": "The background service between Naya’s desktop app and its keyboards. I took it over and got it running in time for the first Kickstarter units.",
+      "tags": ["C++", "Qt", "Serial communication"]
+    },
+    {
+      "group": "At Naya, 2022 to 2026",
+      "title": "Naya Flow",
+      "art": "flow",
+      "text": "The app people use to reprogram a modular, split keyboard. I designed it, along with the component-driven design system underneath.",
+      "tags": ["UI/UX", "Design system", "Figma"]
+    },
+    {
+      "group": "At Naya, 2022 to 2026",
+      "title": "Factory test suite",
+      "art": "factory",
+      "text": "Quality control software for the production line. I went to Shenzhen to build it with the manufacturer, and it cut warranty replacements.",
+      "tags": ["QA", "Hardware testing"]
+    }
+  ],
+  "about": [
+    "I joined Naya, a keyboard startup, as a UI/UX engineer and became the software engineer too. Along the way I wrote product requirements, designed packaging and the user manual, and trained my replacement.",
+    "I have a BSc in Artificial Intelligence from the University of Groningen, and I speak English and Dutch."
+  ],
   "stages": [
-    { "name": "Check", "does": "Formatting, HTML and unit tests" },
-    { "name": "Build", "does": "Makes the pages, checks every link" },
-    { "name": "Browser test", "does": "Real browser, phone and desktop" },
-    { "name": "Deploy", "does": "Publishes the files just tested" },
-    { "name": "Smoke test", "does": "Confirms the new version is live" }
+    {
+      "name": "Check",
+      "does": "Formatting and unit tests"
+    },
+    {
+      "name": "Build",
+      "does": "Makes the pages, checks HTML and links"
+    },
+    {
+      "name": "Browser test",
+      "does": "Real browser, phone and desktop"
+    },
+    {
+      "name": "Deploy",
+      "does": "Publishes the files just tested"
+    },
+    {
+      "name": "Smoke test",
+      "does": "Confirms the new version is live"
+    }
   ],
   "changes": [
     {
@@ -67,5 +156,6 @@
       "text": "To roll back, revert the commit. The older version goes through the same pipe and out the other end.",
       "file": "README.md"
     }
-  ]
+  ],
+  "pipelineIntro": "This website ships itself. Every change has to make it through this pipe before you see it."
 }
