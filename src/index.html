@@ -3,27 +3,45 @@
     <h1>{{name}}</h1>
     <p>{{intro}}</p>
   </div>
-  <svg viewBox="0 0 600 480" aria-hidden="true">
-    <path
-      class="shadow"
-      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
-    />
-    <path
-      class="tube"
-      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
-    />
-    <path
-      class="shine"
-      d="M470-300V90a90 90 0 0 1-90 90H210a80 80 0 0 0 0 160H380a90 90 0 0 1 90 90V700"
-    />
-    <circle class="ball" r="19" cx="290" cy="340" />
-    <rect class="cap mouth" x="420" y="-20" width="120" height="34" />
-    <ellipse class="mouth" cx="470" cy="14" rx="28" ry="10" />
-    <g class="joints">
-      <rect x="279" y="142" width="32" height="76" rx="8" />
-      <rect x="344" y="302" width="32" height="76" rx="8" />
-    </g>
-  </svg>
+  <div class="puzzle">
+    <svg viewBox="0 0 600 560" aria-hidden="true">
+      <radialGradient
+        id="fade"
+        gradientUnits="userSpaceOnUse"
+        cx="300"
+        cy="375"
+        r="300"
+        gradientTransform="translate(0 150) scale(1 0.6)"
+      >
+        <stop offset="0.5" stop-color="#fff" />
+        <stop offset="0.95" stop-color="#000" />
+      </radialGradient>
+      <mask
+        id="near"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="600"
+        height="600"
+      >
+        <rect width="600" height="600" fill="url(#fade)" />
+      </mask>
+      <clipPath id="hole"><path class="opening" /></clipPath>
+      <g clip-path="url(#hole)">
+        <path class="floor" />
+        <g class="walls"></g>
+        <g class="sunk"></g>
+      </g>
+      <g class="seams" mask="url(#near)"></g>
+      <g class="raised"></g>
+      <g class="winks"></g>
+      <path class="piece" />
+      <g class="outline"></g>
+    </svg>
+    <button type="button" aria-label="Pause animation" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+    </button>
+  </div>
 </section>
 <div id="projects">{{{projectGroups}}}</div>
 <section class="about" id="about">

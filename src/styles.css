@@ -101,7 +101,7 @@ button {
   min-height: 44px;
   padding: 8px 18px;
   border: 2px solid #fff;
-  border-radius: 22px;
+  border-radius: 12px;
   background: transparent;
   color: #fff;
   font:
@@ -176,10 +176,6 @@ button[aria-pressed="true"] {
   fill: var(--ink);
   stroke: var(--pink-light);
   stroke-width: 4;
-}
-.cap {
-  fill: var(--blue);
-  stroke: none;
 }
 .stages {
   margin: 0;
@@ -368,7 +364,7 @@ button[aria-pressed="true"] {
   align-items: center;
   min-height: 48px;
   padding: 10px 22px;
-  border-radius: 24px;
+  border-radius: 12px;
   background: var(--ink);
   color: #fff;
   font-weight: 600;
@@ -458,43 +454,79 @@ html {
 .home .intro p {
   font-size: clamp(19px, 2vw, 24px);
 }
-.home svg {
+/* The whole hero is the puzzle's surface. puzzle.js changes its colour as the loop plays. */
+.home {
+  position: relative;
+  padding-bottom: 28px;
+  overflow: clip;
+  background: #9bd0ff;
+  color: var(--ink);
+}
+body:has(.home) header {
+  color: var(--ink);
+}
+body:has(.home) header :focus-visible,
+.puzzle :focus-visible {
+  outline-color: var(--ink);
+}
+.home .intro {
+  position: relative;
+  z-index: 1;
+}
+.puzzle {
+  width: min(100% - 2 * var(--gutter), 420px);
+  margin: 0 auto;
+}
+.puzzle > svg {
   display: block;
-  width: min(100%, 420px);
-  margin-left: auto;
+  width: 100%;
   overflow: visible;
 }
-.home .tube,
-.home .shadow {
-  stroke-width: 56;
+.puzzle .seam {
+  fill: none;
+  stroke-width: 5;
 }
-.home .shine {
-  stroke-width: 8;
-  transform: translate(-13px, -15px);
+.puzzle .winks .seam {
+  stroke-width: 7;
+  stroke-linecap: round;
 }
-@media (max-width: 899px) {
-  .home svg {
-    margin-top: 12px;
-  }
-  .home svg {
-    overflow: hidden;
-  }
+.puzzle button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  position: absolute;
+  right: var(--gutter);
+  bottom: 24px;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.puzzle button[hidden] {
+  display: none;
+}
+.puzzle button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentcolor;
+}
+.puzzle button:hover {
+  background: var(--ink);
+  color: #fff;
 }
 @media (min-width: 900px) {
-  .home .mouth {
-    display: none;
-  }
   .home {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     align-items: center;
+    min-height: min(720px, 88vh);
   }
   .home .intro {
     padding-right: 0;
   }
-  .home svg {
-    width: 100%;
-    max-width: 640px;
+  .puzzle {
+    width: min(100% - var(--gutter), 640px);
   }
 }
 .projects {
@@ -785,7 +817,7 @@ tr.late td:first-child::before {
   max-width: calc(100vw - 32px);
   padding: 10px 18px;
   border: 2px solid var(--ink);
-  border-radius: 22px;
+  border-radius: 12px;
   background: #fff;
   color: var(--ink);
   font-weight: 700;
