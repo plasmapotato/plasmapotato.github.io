@@ -1,6 +1,7 @@
 //! Counts views and clicks for the glow experiment, as anonymous totals.
 //!
 //! GET  /experiment  the two delays being compared now
+//! GET  /version     the commit this was built from
 //! POST /view        a page load reached the moment of the earlier glow
 //! POST /click       the first click on a contact button
 //!
@@ -63,6 +64,7 @@ async fn fetch(mut request: Request, env: Env, _: Context) -> Result<Response> {
     let db = env.d1("DB")?;
 
     let response = match (request.method(), request.path().as_str()) {
+        (Method::Get, "/version") => Response::ok(env.var("COMMIT")?.to_string())?,
         (Method::Get, "/experiment") => Response::from_json(&current(&db).await?)?,
         (Method::Post, "/view" | "/click") if !from_site => Response::error("Wrong origin", 403)?,
         (Method::Post, "/view") => match body::<View>(&mut request).await {
