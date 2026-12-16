@@ -1,0 +1,25 @@
+{
+  "name": "bendi-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bendi's personal website, and the pipeline that publishes it",
+  "type": "module",
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "format": "prettier --write .",
+    "check": "prettier --check . && html-validate \"src/**/*.html\" && node --test test/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "html-validate": "^11.29.0",
+    "prettier": "^3.10.3"
+  }
+}

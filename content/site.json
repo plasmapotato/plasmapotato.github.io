@@ -1,0 +1,71 @@
+{
+  "name": "Bendi",
+  "intro": "This website ships itself. Every change has to make it through this pipe before you see it.",
+  "description": "Bendi's personal website, published by the CI/CD pipeline it shows you.",
+  "stages": [
+    { "name": "Check", "does": "Formatting, HTML and unit tests" },
+    { "name": "Build", "does": "Makes the pages, checks every link" },
+    { "name": "Browser test", "does": "Real browser, phone and desktop" },
+    { "name": "Deploy", "does": "Publishes the files just tested" },
+    { "name": "Smoke test", "does": "Confirms the new version is live" }
+  ],
+  "changes": [
+    {
+      "label": "A good change",
+      "stopsAt": null,
+      "result": "It passed all five stages, so it’s live. Nobody had to upload anything."
+    },
+    {
+      "label": "Messy code",
+      "stopsAt": "Check",
+      "result": "Stopped at Check. The formatter disagrees with the file, so nothing gets built."
+    },
+    {
+      "label": "A broken link",
+      "stopsAt": "Build",
+      "result": "Stopped at Build. A link points to a page that doesn’t exist, so there is nothing to publish."
+    },
+    {
+      "label": "Unreadable text",
+      "stopsAt": "Browser test",
+      "result": "Stopped at Browser test. The accessibility scan found text too faint to read."
+    },
+    {
+      "label": "A stale release",
+      "stopsAt": "Smoke test",
+      "result": "Caught by the Smoke test. The site still reports the old commit, so the run is marked as failed."
+    }
+  ],
+  "principles": [
+    {
+      "title": "Every change takes the same route",
+      "text": "Pull requests run the checks, the build and the browser tests. Only main goes on to deploy.",
+      "file": ".github/workflows/pipeline.yml"
+    },
+    {
+      "title": "Build once, ship those files",
+      "text": "The site is built a single time. The browser tests open that exact package, and the same package is deployed.",
+      "file": ".github/workflows/pipeline.yml"
+    },
+    {
+      "title": "The pipeline is code",
+      "text": "It lives beside the site and is reviewed the same way. A unit test fails if the pipe on this page stops matching it.",
+      "file": "test/pipeline.test.mjs"
+    },
+    {
+      "title": "Each job gets the least access",
+      "text": "Jobs can read the code and little else. Only Deploy can publish, and outside actions are pinned to exact commits.",
+      "file": ".github/workflows/pipeline.yml"
+    },
+    {
+      "title": "Deployed isn’t done until it’s proven",
+      "text": "After publishing, the pipeline visits the public site and looks for the commit it just shipped.",
+      "file": "scripts/smoke.mjs"
+    },
+    {
+      "title": "Undo is just another change",
+      "text": "To roll back, revert the commit. The older version goes through the same pipe and out the other end.",
+      "file": "README.md"
+    }
+  ]
+}
