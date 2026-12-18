@@ -1,7 +1,18 @@
 <section class="hero home">
   <div class="intro">
-    <h1>{{name}}</h1>
+    <h1><span>{{greeting}}</span> {{headline}}</h1>
+    <p class="role">
+      <span class="unseen">I’m a {{titleList}} based in {{place}}.</span>
+      <span aria-hidden="true"
+        >I’m a <b class="title" data-titles="{{titleData}}">{{firstTitle}}</b
+        ><br />based in {{place}}.</span
+      >
+    </p>
     <p>{{intro}}</p>
+    <p class="contrast" hidden>
+      Contrast: <b class="ratio"></b>, WCAG
+      <b class="level"></b>
+    </p>
   </div>
   <div class="puzzle">
     <svg viewBox="0 0 600 560" aria-hidden="true">
@@ -43,10 +54,35 @@
     </button>
   </div>
 </section>
-<div id="projects">{{{projectGroups}}}</div>
-<section class="about" id="about">
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+  <div class="board">
+    {{{projectBoard}}}
+    <svg class="wire" aria-hidden="true">
+      <path class="halo" pathLength="1" />
+      <path pathLength="1" />
+      <circle r="5" />
+    </svg>
+    <div class="callout" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="about cv" id="about">
   <h2>About me</h2>
-  {{{aboutText}}}
+  <p>{{cvSummary}}</p>
+  <div class="columns">
+    <div>
+      <h3>Experience</h3>
+      {{{cvJobs}}}
+    </div>
+    <div>
+      <h3>Education</h3>
+      {{{cvEducation}}}
+      <h3>Skills</h3>
+      <dl>{{{cvSkills}}}</dl>
+      <h3>Languages</h3>
+      <p>{{cvLanguages}}</p>
+    </div>
+  </div>
   <p class="links">
     <a href="https://github.com/{{owner}}">github.com/{{owner}}</a>
   </p>

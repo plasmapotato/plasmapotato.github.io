@@ -1,3 +1,6 @@
+import { contrast, level } from "./contrast.js";
+import { mix, side } from "./shape.js";
+
 // The looping puzzle on the home page, drawn in 2.5D: a tilted surface, with height straight up
 // the screen. Each turn a hole opens, a piece in the next colour forms above it, morphs until it
 // fits, drops in and bounces. The seams drain to the centre, then the piece grows to cover the whole hero.
@@ -14,58 +17,27 @@ const SURFACE = `translate(${CENTRE.join(" ")}) scale(1 ${TILT}) rotate(-32)`;
 // The piece turns up as "from" and has to become "to".
 const turns = [
   {
-    top: "#9bd0ff",
-    side: "#5c9fe3",
-    deep: "#2a5fb3",
+    top: "#9cbdd1",
+    side: "#6b97b2",
+    deep: "#3c6e8f",
     from: [-1, -1, 1, 1],
     to: [1, -1, 1, -1],
   },
   {
-    top: "#a5ebc6",
-    side: "#58bd8a",
-    deep: "#237a52",
+    top: "#bcbcbe",
+    side: "#97979b",
+    deep: "#5f5f66",
     from: [1, -1, -1, 1],
     to: [-1, 1, 1, 1],
   },
   {
-    top: "#ffa9a3",
-    side: "#e6716b",
-    deep: "#a53a3a",
+    top: "#f8f4e9",
+    side: "#d8cfb6",
+    deep: "#9d9174",
     from: [1, 1, 1, -1],
     to: [1, 1, -1, -1],
   },
 ];
-
-// One side of a piece, as curves from (0, 0) to (1, 0). The second number is the tab's height.
-const SIDE = [
-  [0.2, -0.03, 0.42, -0.03, 0.4, 0.05],
-  [0.39, 0.1, 0.34, 0.11, 0.34, 0.17],
-  [0.34, 0.25, 0.41, 0.3, 0.5, 0.3],
-  [0.59, 0.3, 0.66, 0.25, 0.66, 0.17],
-  [0.66, 0.11, 0.61, 0.1, 0.6, 0.05],
-  [0.58, -0.03, 0.8, -0.03, 1, 0],
-];
-
-const mix = (a, b, amount) => a + (b - a) * amount;
-
-/** Draws a side from one point to another. A tab of 0 is a straight line. */
-function side([x0, y0], [x1, y1], tab) {
-  const [dx, dy] = [x1 - x0, y1 - y0];
-  return SIDE.map((curve, step) => {
-    const points = [];
-    for (let i = 0; i < 6; i += 2) {
-      // As a tab flattens its points even out, so the neck never folds over itself.
-      const even = (step + (i / 2 + 1) / 3) / SIDE.length;
-      const along = mix(even, curve[i], Math.min(Math.abs(tab), 1));
-      const out = curve[i + 1] * tab;
-      points.push(
-        (x0 + dx * along + dy * out).toFixed(2),
-        (y0 + dy * along - dx * out).toFixed(2),
-      );
-    }
-    return `C${points.join(" ")}`;
-  }).join("");
-}
 
 const half = SIZE / 2;
 const corners = [
@@ -250,6 +222,7 @@ function draw(time) {
   piece.style.fill = next.top;
   piece.style.opacity = arrive;
   toggle(piece, arrive > 0);
+  measureText(grow > 0 && reached() ? next.top : top);
 
   part("raised").style.opacity = arrive;
   for (const { depth, sunk, raised } of layers) {
@@ -264,6 +237,32 @@ function draw(time) {
       copy.style.fill = next.side;
     }
   }
+}
+
+// The line under the intro: how well its text stands out from whatever colour is behind it now.
+const readout = hero.querySelector(".contrast");
+const INK = getComputedStyle(document.documentElement).getPropertyValue(
+  "--ink",
+);
+let behind = null;
+
+/** Whether the growing piece has reached the middle of the line. */
+function reached() {
+  const box = readout.getBoundingClientRect();
+  const middle = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2);
+  return piece.isPointInFill(
+    middle.matrixTransform(piece.getScreenCTM().inverse()),
+  );
+}
+
+function measureText(colour) {
+  if (colour === behind) return;
+  behind = colour;
+  const ratio = contrast(INK.trim(), colour);
+  // Rounded down, so it never claims more than it has.
+  readout.querySelector(".ratio").textContent =
+    `${(Math.floor(ratio * 10) / 10).toFixed(1)}:1`;
+  readout.querySelector(".level").textContent = level(ratio);
 }
 
 // Time only moves while the puzzle is playing and on screen.
@@ -285,6 +284,7 @@ function update() {
   cancelAnimationFrame(frame);
   last = null;
   if (playing && visible) frame = requestAnimationFrame(step);
+  hero.dataset.playing = playing && visible; // For titles.js.
   button.setAttribute(
     "aria-label",
     playing ? "Pause animation" : "Play animation",
@@ -313,6 +313,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 elapsed = calm ? TURN * 0.47 : 0;
 playing = !calm;
 button.hidden = false;
+readout.hidden = false;
 measure();
 draw(elapsed);
 update();

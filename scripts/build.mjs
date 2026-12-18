@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { logo, projectBoard, backdrop } from "./board.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const FONTS = ["unbounded", "figtree"];
@@ -94,27 +95,24 @@ export async function brokenLinks(directory) {
   return broken;
 }
 
-const tags = (names) =>
-  `<ul class="tags">${names.map((n) => `<li>${escape(n)}</li>`).join("")}</ul>`;
+/** Text from the CV, where [words](/page.html) is a link. */
+const withLinks = (text) =>
+  escape(text).replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 
-function projectGroups(projects) {
-  return [...Map.groupBy(projects, ({ group }) => group)]
+const cvEntry = ({ title, where, when, points = [] }) =>
+  `<div class="entry"><h4>${escape(title)}</h4><p class="when">${escape(where)}, ${escape(when)}</p>` +
+  (points.length
+    ? `<ul>${points.map((point) => `<li>${withLinks(point)}</li>`).join("")}</ul>`
+    : "") +
+  "</div>";
+
+const story = (parts) =>
+  parts
     .map(
-      ([group, items]) =>
-        `<section class="projects"><h2>${escape(group)}</h2><ul>${items
-          .map(
-            ({ title, art, text, tags: names, link, linkText }) =>
-              `<li><img src="/art/${escape(art)}.svg" alt="" width="480" height="280">` +
-              `<h3>${escape(title)}</h3><p>${escape(text)}</p>${tags(names)}` +
-              (link
-                ? `<a href="${escape(link)}">${escape(linkText)}</a>`
-                : "") +
-              "</li>",
-          )
-          .join("")}</ul></section>`,
+      ({ heading, text }) =>
+        `<h2>${escape(heading)}</h2>${text.map((p) => `<p>${escape(p)}</p>`).join("")}`,
     )
     .join("");
-}
 
 /** No button without something to copy. With neither, pages leave the contact bar out. */
 const contactButton = (channel, value) =>
@@ -134,6 +132,11 @@ export async function build({
   const experiment = experimentUrl ?? site.experimentUrl;
   const { email, phone } = contact ?? site.contact;
   const reachable = Boolean(email || phone);
+  // A project without a link of its own gets a page here.
+  const projects = site.projects.map((project) => ({
+    ...project,
+    link: project.link ?? `/${project.slug}.html`,
+  }));
   const values = {
     ...site,
     repo: release.repo,
@@ -150,8 +153,21 @@ export async function build({
     reachMe: reachable ? "with the buttons below" : "through GitHub",
     contactButtons:
       contactButton("email", email) + contactButton("phone", phone),
-    projectGroups: projectGroups(site.projects),
-    aboutText: site.about.map((text) => `<p>${escape(text)}</p>`).join(""),
+    logo,
+    firstTitle: site.titles[0],
+    titleData: site.titles.join("|"),
+    titleList: new Intl.ListFormat("en-GB").format(site.titles),
+    projectBoard: projectBoard(projects, escape),
+    cvSummary: site.cv.summary,
+    cvJobs: site.cv.jobs.map(cvEntry).join(""),
+    cvEducation: site.cv.education.map(cvEntry).join(""),
+    cvSkills: site.cv.skills
+      .map(
+        ({ name, list }) =>
+          `<div><dt>${escape(name)}</dt><dd>${escape(list.join(", "))}</dd></div>`,
+      )
+      .join(""),
+    cvLanguages: site.cv.languages.join(", "),
     firstResult: site.changes[0].result,
     changeButtons: site.changes
       .map(
@@ -185,16 +201,33 @@ export async function build({
   const contactScript = reachable
     ? `<script type="module" src="/contact.js"></script>`
     : "";
-  for (const [file, { title, description, script }] of Object.entries(
-    site.pages,
-  )) {
+  const pages = Object.entries(site.pages).map(([file, page]) => ({
+    ...page,
+    file,
+    template: file,
+  }));
+  for (const project of projects.filter(({ story }) => story)) {
+    pages.push({
+      ...project,
+      file: `${project.slug}.html`,
+      template: "_project.html",
+      description: project.text,
+      tone: project.dark ? "dark" : "",
+      story: story(project.story),
+      skills: project.tags.join(", "),
+    });
+  }
+  for (const { file, template, scripts = [], ...page } of pages) {
+    const { title, description } = page;
     const body = render(
-      await readFile(path.join(root, "src", file), "utf8"),
-      values,
+      await readFile(path.join(root, "src", template), "utf8"),
+      { ...values, ...page },
     );
-    const pageScript = script
-      ? `<script type="module" src="${escape(script)}"></script>`
-      : "";
+    const pageScript = scripts
+      .map(
+        (script) => `<script type="module" src="${escape(script)}"></script>`,
+      )
+      .join("");
     await writeFile(
       path.join(out, file),
       render(layout, {
@@ -214,6 +247,9 @@ export async function build({
       recursive: true,
     });
   }
+  const icon = path.join(out, "icon.svg");
+  await writeFile(icon, render(await readFile(icon, "utf8"), values));
+  await writeFile(path.join(out, "backdrop.svg"), backdrop());
   for (const font of FONTS) {
     await cp(
       path.join(
