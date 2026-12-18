@@ -70,6 +70,11 @@ for (const path of [
   "/pipeline.html",
   "/experiment.html",
   "/privacy.html",
+  "/naya-core.html",
+  "/naya-flow.html",
+  "/factory-tests.html",
+  "/technical-writing.html",
+  "/logo-design.html",
   "/404.html",
 ]) {
   test(`${path} loads cleanly and fits`, async ({ page }) => {
@@ -123,6 +128,70 @@ test("the puzzle plays, pauses, and stays still for people who prefer less motio
   await expect(button).toHaveAccessibleName("Play animation");
   await expect(piece).toBeVisible();
   expect(await settled()).toBe(true);
+});
+
+test("the job title flickers, settles on real titles, and can be paused", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const title = page.locator(".title");
+  const titles = (await title.getAttribute("data-titles")).split("|");
+  await expect(title).toHaveText(titles[0]);
+  await page.waitForFunction(
+    (next) => document.querySelector(".title").textContent === next,
+    titles[1],
+  );
+  await page.getByRole("button", { name: "Pause animation" }).click();
+  // A flicker that had already started finishes first. After that nothing changes.
+  await page.waitForTimeout(1000);
+  const paused = await title.textContent();
+  expect(titles).toContain(paused);
+  await page.waitForTimeout(2500);
+  await expect(title).toHaveText(paused);
+  await expect(page.locator(".role .unseen")).toContainText(titles.at(-1));
+});
+
+test("the contrast line follows the colour behind it", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  // It only shows where the puzzle sits beside the intro.
+  await expect(page.locator(".contrast")).toBeVisible({ visible: !isMobile });
+  if (isMobile) return;
+  const ratio = page.locator(".contrast .ratio");
+  const first = await ratio.textContent();
+  expect(first).toMatch(/^\d+\.\d:1$/);
+  await expect(page.locator(".contrast .level")).toHaveText("AAA");
+  await expect(ratio).not.toHaveText(first, { timeout: 12000 });
+});
+
+test("a project piece shows its summary beside it, then opens its page", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const piece = page.locator(".board").getByRole("link", { name: "Naya Core" });
+  await expect(piece).toHaveAccessibleDescription(/background service/);
+  const panel = page.locator(".callout");
+  if (!isMobile) {
+    await expect(panel).toHaveCSS("opacity", "0");
+    // The link ignores the pointer outside its piece, so aim for the middle by hand.
+    await piece.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await piece.boundingBox();
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await expect(panel).toHaveCSS("opacity", "1");
+    await expect(panel).toContainText("background service");
+    const box = await panel.boundingBox();
+    expect(box.x).toBeGreaterThan(x + width);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCSS("opacity", "0");
+  }
+  await piece.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/naya-core\.html$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Naya Core");
 });
 
 test("a bad change stops at the right stage", async ({ page }) => {

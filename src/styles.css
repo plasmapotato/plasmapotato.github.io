@@ -11,18 +11,20 @@
   font-display: swap;
 }
 
+/* The palette is Hanada (indigo), Gin (silver) and Kinari (natural white), with shades of them:
+   https://colorcombinations.org/palettes/hanada-gin/ */
 :root {
   color-scheme: light dark;
-  --blue: light-dark(#1f3fe0, #142a9c);
-  --blue-deep: light-dark(#1630b4, #0d1d70);
-  --pink: #ff9ccb;
-  --pink-deep: #ec6fab;
-  --pink-light: #ffd3e8;
-  --yellow: #ffe14a;
-  --ink: #150f3d;
-  --page: light-dark(#fff, #120e2e);
-  --text: light-dark(#150f3d, #f3f0ff);
-  --link: light-dark(#1f3fe0, #ff9ccb);
+  --hanada: light-dark(#3c6e8f, #274b63);
+  --hanada-deep: light-dark(#2e5872, #1b3446);
+  --gin: #bcbcbe;
+  --gin-deep: #8e8e92;
+  --gin-light: #dededf;
+  --kinari: #f8f4e9;
+  --ink: #14222e;
+  --page: light-dark(#f8f4e9, #0e1820);
+  --text: light-dark(#14222e, #f8f4e9);
+  --link: light-dark(#336180, #9cbdd1);
   --gutter: max(5vw, 20px);
 }
 
@@ -31,7 +33,7 @@
   min-width: 0;
 }
 html {
-  background: var(--blue);
+  background: var(--hanada);
 }
 body {
   margin: 0;
@@ -62,13 +64,13 @@ a {
   text-underline-offset: 0.2em;
 }
 :focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--kinari);
   outline-offset: 3px;
 }
 
 /* Hero */
 .hero {
-  background: var(--blue);
+  background: var(--hanada);
   color: #fff;
   overflow-x: clip;
 }
@@ -111,11 +113,11 @@ button {
   cursor: pointer;
 }
 button:hover {
-  background: var(--blue-deep);
+  background: var(--hanada-deep);
 }
 button[aria-pressed="true"] {
-  border-color: var(--yellow);
-  background: var(--yellow);
+  border-color: var(--kinari);
+  background: var(--kinari);
   color: var(--ink);
 }
 .result {
@@ -145,22 +147,22 @@ button[aria-pressed="true"] {
   fill: none;
 }
 .tube {
-  stroke: var(--pink);
+  stroke: var(--gin);
   stroke-width: 42;
 }
 .shadow {
-  stroke: var(--blue-deep);
+  stroke: var(--hanada-deep);
   stroke-width: 42;
   transform: translate(8px, 10px);
 }
 .shine {
-  stroke: var(--pink-light);
+  stroke: var(--gin-light);
   stroke-width: 6;
   stroke-linecap: round;
   transform: translate(-9px, -5px);
 }
 .ball {
-  fill: var(--yellow);
+  fill: var(--kinari);
   stroke: var(--ink);
   stroke-width: 4;
 }
@@ -168,13 +170,13 @@ button[aria-pressed="true"] {
   fill: #fff;
 }
 .joints rect {
-  fill: var(--pink-deep);
+  fill: var(--gin-deep);
   stroke: var(--ink);
   stroke-width: 3;
 }
 .mouth {
   fill: var(--ink);
-  stroke: var(--pink-light);
+  stroke: var(--gin-light);
   stroke-width: 4;
 }
 .stages {
@@ -211,7 +213,7 @@ button[aria-pressed="true"] {
 .stages .time {
   display: block;
   font-weight: 700;
-  color: var(--yellow);
+  color: var(--kinari);
 }
 .stages .time:empty {
   display: none;
@@ -225,7 +227,7 @@ button[aria-pressed="true"] {
   margin-left: -8px;
   padding: 4px 8px;
   border-radius: 8px;
-  background: var(--yellow);
+  background: var(--kinari);
   color: var(--ink);
 }
 
@@ -346,13 +348,61 @@ button[aria-pressed="true"] {
 /* About and 404 */
 .about {
   padding: clamp(48px, 7vw, 96px) var(--gutter);
-  background: var(--pink);
+  background: var(--gin) url("/backdrop.svg");
   color: var(--ink);
 }
 .about p {
   max-width: 52ch;
   margin-top: 18px;
   font-size: 19px;
+}
+.cv h3 {
+  margin-top: 44px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 22px;
+}
+.cv h4 {
+  margin: 24px 0 0;
+  font:
+    700 20px/1.3 Figtree,
+    system-ui,
+    sans-serif;
+}
+.cv .when {
+  margin-top: 0;
+  font-size: 17px;
+}
+.cv .entry ul {
+  max-width: 64ch;
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.cv li + li {
+  margin-top: 6px;
+}
+.cv dl {
+  margin: 0;
+}
+.cv dt {
+  margin-top: 16px;
+  font-weight: 700;
+}
+.cv dd {
+  margin: 0;
+}
+.cv .columns p:last-child {
+  font-size: 17px;
+}
+.cv .links {
+  margin-top: 44px;
+}
+@media (min-width: 900px) {
+  .cv .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 0 clamp(40px, 6vw, 96px);
+  }
 }
 .links {
   display: flex;
@@ -382,7 +432,7 @@ button[aria-pressed="true"] {
   gap: 20px;
   min-height: 80vh;
   padding: 40px var(--gutter);
-  background: var(--blue);
+  background: var(--hanada);
   color: #fff;
 }
 .missing h1 {
@@ -395,7 +445,7 @@ header {
   position: relative;
   z-index: 1;
   padding: 12px var(--gutter);
-  background: var(--blue);
+  background: var(--hanada);
   color: #fff;
 }
 /* Over a hero, the header is see-through so the pipe can run behind it. */
@@ -423,7 +473,12 @@ nav a:not(:hover) {
   text-decoration: none;
 }
 nav a:first-child {
+  gap: 10px;
   font-family: Unbounded, system-ui, sans-serif;
+}
+nav svg {
+  width: 26px;
+  fill: currentcolor;
 }
 footer {
   display: flex;
@@ -432,16 +487,13 @@ footer {
   align-items: center;
   justify-content: space-between;
   padding: 18px var(--gutter) 104px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--hanada);
+  color: #fff;
   font-weight: 600;
 }
 footer p:last-child {
   display: flex;
   gap: 24px;
-}
-footer :focus-visible {
-  outline-color: var(--ink);
 }
 html {
   scroll-behavior: smooth;
@@ -449,17 +501,52 @@ html {
 
 /* Home */
 .home h1 {
-  font-size: clamp(64px, 11vw, 150px);
+  font-size: clamp(44px, 6.4vw, 92px);
+}
+.home h1 span {
+  display: block;
+  margin-bottom: 0.4em;
+  font-size: 0.42em;
+  font-weight: 600;
 }
 .home .intro p {
-  font-size: clamp(19px, 2vw, 24px);
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.home .intro .role {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.35;
+}
+.role .title {
+  font-family: Unbounded, system-ui, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home .intro .contrast {
+  margin-top: 18px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+/* Only where the puzzle sits beside the intro, not below it. */
+@media (max-width: 899.98px) {
+  .home .contrast {
+    display: none;
+  }
 }
 /* The whole hero is the puzzle's surface. puzzle.js changes its colour as the loop plays. */
 .home {
   position: relative;
   padding-bottom: 28px;
   overflow: clip;
-  background: #9bd0ff;
+  background: #9cbdd1;
   color: var(--ink);
 }
 body:has(.home) header {
@@ -529,68 +616,262 @@ body:has(.home) header :focus-visible,
     width: min(100% - var(--gutter), 640px);
   }
 }
+/* Project board */
 .projects {
-  position: relative;
   padding: clamp(40px, 5vw, 72px) var(--gutter);
-  background: var(--page);
 }
-.projects + .projects {
-  padding-top: 0;
-}
-.projects h2 {
-  font-size: clamp(26px, 3vw, 36px);
-}
-.projects > ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 40px 28px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.projects > ul > li {
+.board {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  margin: 28px auto 0;
 }
-.projects img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 18px;
-}
-.projects h3 {
-  margin-top: 8px;
-  font-size: 23px;
-}
-.projects p {
-  max-width: 56ch;
-}
-.projects a {
-  padding-block: 4px;
-  color: var(--link);
-  font-weight: 700;
-}
-/* The whole project is clickable, through its one link. */
-.projects a::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-.projects :focus-visible {
-  outline-color: var(--link);
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.pieces li {
+  position: relative;
+}
+/* Only the piece itself can be pointed at, not the square it sits in. */
+.pieces a {
+  display: block;
+  container-type: inline-size;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: none;
+}
+.pieces a.dark {
+  color: #fff;
+}
+.pieces svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.pieces .three {
+  display: none;
+}
+/* Stays put when the piece lifts, so the edge can't slip out from under the pointer. */
+.pieces .target {
+  fill: none;
+  pointer-events: fill;
+}
+/* Drawn last, so neither the picture nor a neighbour covers half of the line. */
+.pieces .edge {
+  fill: none;
+  stroke: light-dark(#f8f4e9, #54728a);
+  stroke-width: 4;
+}
+.pieces .name {
+  position: absolute;
+  inset: 57% 17% auto;
+  font:
+    700 clamp(13px, 3.9vw, 22px)/1.2 Unbounded,
+    system-ui,
+    sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.pieces .floor {
+  fill: light-dark(#a9b4bb, #060c11);
+}
+.pieces .wall {
+  fill: light-dark(#cdd4d8, #1b3446);
+}
+/* A piece is lifted straight up out of the board, showing its side. */
+.pieces a:hover,
+.pieces a:focus-visible {
+  outline: none;
+}
+.pieces li:has(a:hover, a:focus-visible) {
+  z-index: 1;
+}
+/* In the drawing's own units, where a piece is 300 wide. 3cqw moves the name just as far. */
+.pieces a:is(:hover, :focus-visible) .top {
+  transform: translateY(-9px);
+}
+.pieces a:is(:hover, :focus-visible) .name {
+  transform: translateY(-3cqw);
+}
+.pieces a:is(:hover, :focus-visible) .side :nth-child(2) {
+  transform: translateY(-1.5px);
+}
+.pieces a:is(:hover, :focus-visible) .side :nth-child(3) {
+  transform: translateY(-3px);
+}
+.pieces a:is(:hover, :focus-visible) .side :nth-child(4) {
+  transform: translateY(-4.5px);
+}
+.pieces a:is(:hover, :focus-visible) .side :nth-child(5) {
+  transform: translateY(-6px);
+}
+.pieces a:is(:hover, :focus-visible) .side :nth-child(6) {
+  transform: translateY(-7.5px);
+}
+.pieces a:focus-visible .top .edge {
+  stroke: var(--text);
+}
+.callout {
+  position: absolute;
+  z-index: 3;
+  width: 230px;
+  padding: 12px 16px 14px;
+  border-left: 2px solid var(--text);
+  background: var(--page);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-24px);
+}
+.to-left .callout {
+  border-right: 2px solid var(--text);
+  border-left: 0;
+  transform: translateX(24px);
+}
+.callout p + p {
+  margin-top: 8px;
   font-size: 15px;
+}
+.callout .made {
   font-weight: 700;
+}
+.wire {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.wire .halo {
+  stroke: var(--page);
+  stroke-width: 6;
+}
+.wire circle {
+  fill: var(--text);
+  stroke: var(--page);
+  stroke-width: 2;
+  opacity: 0;
+}
+.showing .callout {
+  opacity: 1;
+  transform: none;
+}
+.showing .wire path {
+  stroke-dashoffset: 0;
+}
+.showing .wire circle {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pieces :is(.top, .name, .side > *) {
+    transition: transform 0.18s ease-out;
+  }
+  .showing .wire path {
+    transition: stroke-dashoffset 0.3s ease-out;
+  }
+  .showing .callout {
+    transition:
+      opacity 0.25s 0.2s,
+      transform 0.3s 0.2s ease-out;
+  }
+}
+/* Too narrow for a panel beside a piece. */
+@media (max-width: 699px) {
+  .wire,
+  .callout {
+    display: none;
+  }
+}
+@media (min-width: 700px) {
+  .pieces {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pieces .three {
+    display: block;
+  }
+  .pieces .two {
+    display: none;
+  }
+  .pieces .name {
+    inset: 66% 8% auto;
+    font-size: clamp(13px, 1.45vw, 20px);
+  }
+}
+/* Room for the panels on both sides of the board. */
+@media (min-width: 1200px) {
+  .board {
+    width: min(100vw - 580px, 1020px);
+  }
+  .projects h2 {
+    text-align: center;
+  }
+}
+
+/* Project pages */
+.project {
+  padding-bottom: 40px;
+  color: var(--ink);
+}
+body:has(.project:not(.dark)) header {
+  color: var(--ink);
+}
+body:has(.project:not(.dark)) header :focus-visible {
+  outline-color: var(--ink);
+}
+.project.dark {
+  color: #fff;
+}
+.project.core {
+  background: #bcbcbe;
+}
+.project.flow {
+  background: #3c6e8f;
+}
+.project.factory {
+  background: #9cbdd1;
+}
+.project.writing {
+  background: #274b63;
+}
+.project.logo {
+  background: #e8dfc8;
+}
+.project .from {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.project img {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin-inline: auto;
+}
+.story h2:first-child {
+  margin-top: 0;
+}
+.story .links {
+  margin-top: 40px;
+}
+.text .links a {
+  background: var(--hanada);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .project {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
 }
 
 /* Plain text pages */
@@ -624,7 +905,7 @@ code {
 .lab .now {
   font-size: 17px;
   font-weight: 700;
-  color: var(--yellow);
+  color: var(--kinari);
 }
 .sim {
   margin: 32px var(--gutter) 0;
@@ -632,8 +913,8 @@ code {
   border-radius: 24px;
   background: var(--ink);
   color: #fff;
-  --early: #d95a9b;
-  --late: #b58a00;
+  --early: #78acca;
+  --late: #f8f4e9;
 }
 .sim h2 {
   font-size: clamp(22px, 2.6vw, 30px);
@@ -651,7 +932,7 @@ code {
   inset: 12px 0 auto;
   height: 12px;
   border-radius: 6px;
-  background: #4a4379;
+  background: #40596c;
   content: "";
 }
 .estimate {
@@ -662,7 +943,7 @@ code {
   margin-left: -16px;
   border: 4px solid var(--ink);
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--kinari);
   transition: left 0.3s;
 }
 .track ol {
@@ -722,7 +1003,7 @@ path.late {
   stroke: var(--late);
 }
 path.base {
-  stroke: #6f68a3;
+  stroke: #6d8496;
   stroke-width: 1;
 }
 .ticks {
@@ -744,7 +1025,7 @@ table {
 th,
 td {
   padding: 8px 8px 8px 0;
-  border-bottom: 1px solid #4a4379;
+  border-bottom: 1px solid #40596c;
   text-align: left;
 }
 tr.early td:first-child::before,
@@ -762,10 +1043,10 @@ tr.late td:first-child::before {
   background: var(--late);
 }
 .sim button:hover {
-  background: #2c2560;
+  background: #24394a;
 }
 .sim button[aria-pressed="true"] {
-  background: var(--yellow);
+  background: var(--kinari);
 }
 .about .parts {
   max-width: 60ch;
@@ -785,7 +1066,7 @@ tr.late td:first-child::before {
   gap: 10px;
   align-items: center;
   justify-content: center;
-  border-top: 2px solid #4a4379;
+  border-top: 2px solid #40596c;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--ink);
   color: #fff;
@@ -799,17 +1080,17 @@ tr.late td:first-child::before {
     color 0.4s;
 }
 .contact button:hover {
-  background: #2c2560;
+  background: #24394a;
 }
 .contact button span {
   display: none;
   font-weight: 400;
 }
 .contact.glow button {
-  border-color: var(--yellow);
-  background: var(--yellow);
+  border-color: var(--kinari);
+  background: var(--kinari);
   color: var(--ink);
-  box-shadow: 0 0 22px 4px rgb(255 225 74 / 60%);
+  box-shadow: 0 0 22px 4px rgb(248 244 233 / 55%);
 }
 .copied {
   position: absolute;
@@ -887,7 +1168,7 @@ tr.late td:first-child::before {
   height: 120px;
   margin: 28px 0 0;
   padding: 0;
-  border-bottom: 1px solid #6f68a3;
+  border-bottom: 1px solid #6d8496;
   list-style: none;
 }
 .bars li {
@@ -899,13 +1180,13 @@ tr.late td:first-child::before {
   position: relative;
   width: 100%;
   border-radius: 4px 4px 0 0;
-  background: #8f88c4;
+  background: #8ba3b5;
   color: transparent;
 }
 .bars .you span {
   display: flex;
   justify-content: center;
-  background: var(--yellow);
+  background: var(--kinari);
   color: #fff;
   font-size: 14px;
   font-weight: 700;

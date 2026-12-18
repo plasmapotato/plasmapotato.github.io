@@ -1,81 +1,260 @@
 {
-  "name": "Bendi",
+  "name": "BenDi",
   "fullName": "Benjamin Dinh",
-  "intro": "I’m Benjamin Dinh, a software and UI/UX engineer in Utrecht. I enjoy learning new things to become the missing puzzle piece.",
-  "contact": { "email": "bendi.business@pm.me", "phone": "" },
+  "greeting": "Hello There!",
+  "headline": "I’m BenDi",
+  "titles": [
+    "UI/UX Designer",
+    "Software Engineer",
+    "Technical Writer",
+    "Product Designer",
+    "QA Engineer",
+    "Logo Designer"
+  ],
+  "place": "Utrecht",
+  "intro": "It’s hard to narrow down what I can do to a singular [Job Title] as I always find myself picking up new skills and responsibilities to address whatever needs to get done, becoming the ‘missing piece’ as it were. This site is meant to help make sense of that by collecting some summaries and explanations of various projects I’ve completed, professional or private, big and small.",
+  "contact": {
+    "email": "bendi.business@pm.me",
+    "phone": ""
+  },
   "experimentUrl": "https://bendi-glow.bendi-counter.workers.dev",
   "pages": {
     "index.html": {
-      "title": "Bendi: projects by Benjamin Dinh",
+      "title": "BenDi: projects by Benjamin Dinh",
       "description": "Projects by Benjamin Dinh, a software and UI/UX engineer in Utrecht.",
-      "script": "/puzzle.js"
+      "scripts": ["/puzzle.js", "/titles.js", "/board.js"]
     },
     "pipeline.html": {
       "title": "The pipeline behind this site",
       "description": "Every change to this site goes through five stages before it is live. Send a bad one through and see where it stops.",
-      "script": "/pipeline.js"
+      "scripts": ["/pipeline.js"]
     },
     "experiment.html": {
-      "title": "The glow experiment",
+      "title": "A/B testing my portfolio",
       "description": "How a Bayesian A/B test decides when the contact buttons on this site light up, with a simulator to try.",
-      "script": "/experiment.js"
+      "scripts": ["/experiment.js"]
     },
     "privacy.html": {
       "title": "Privacy",
-      "description": "What this site counts, what it doesn’t, and who to ask.",
-      "script": null
+      "description": "What this site counts, what it doesn’t, and who to ask."
     },
     "404.html": {
       "title": "Page not found",
-      "description": "There is no page at this address.",
-      "script": null
+      "description": "There is no page at this address."
     }
   },
   "projects": [
     {
+      "slug": "ab-test",
       "group": "On this site",
-      "title": "The glow experiment",
+      "title": "A/B testing my portfolio",
       "art": "glow",
+      "colour": "#14222e",
+      "side": "#40596c",
       "link": "/experiment.html",
-      "linkText": "See how it works",
       "text": "When should a contact button light up? An A/B test that updates its belief with every click and moves the answer by itself.",
-      "tags": ["Rust", "SQL", "Python", "JavaScript"]
+      "tags": ["Rust", "SQL", "Python", "JavaScript"],
+      "dark": true
     },
     {
-      "group": "On this site",
-      "title": "The pipeline",
-      "art": "pipe",
-      "link": "/pipeline.html",
-      "linkText": "Send a change through",
-      "text": "The five stages every change to this site has to survive. You can send a bad one through and watch it get stopped.",
-      "tags": ["GitHub Actions", "JavaScript", "Playwright"]
-    },
-    {
+      "slug": "naya-core",
       "group": "At Naya, 2022 to 2026",
       "title": "Naya Core",
       "art": "core",
+      "colour": "#bcbcbe",
+      "side": "#8e8e92",
       "text": "The background service between Naya’s desktop app and its keyboards. I took it over and got it running in time for the first Kickstarter units.",
-      "tags": ["C++", "Qt", "Serial communication"]
+      "tags": ["C++", "Qt", "Serial communication"],
+      "story": [
+        {
+          "heading": "What it does",
+          "text": [
+            "Naya made a modular, split keyboard that people could reprogram. The desktop app was built with Electron and the keyboard ran its own firmware. Naya Core is the daemon between them: it runs in the background and carries everything the app and the hardware need to say to each other over a serial connection."
+          ]
+        },
+        {
+          "heading": "How it became mine",
+          "text": [
+            "The software and hardware teams had worked side by side for the better part of two years, and the layer joining them existed mostly in theory. Hiring a developer for it wasn’t working out. So I found and trained someone to take over my UI/UX work, then took on Naya Core myself.",
+            "I picked up Qt on the job, and Naya Core was running in time for the first Kickstarter units to ship."
+          ]
+        },
+        {
+          "heading": "The interesting part",
+          "text": [
+            "Getting a device and an app to talk to each other reliably is one problem. Making the result simple enough that customers never have to think about it is another. Having designed the app first, I got to work on both."
+          ]
+        }
+      ]
     },
     {
+      "slug": "naya-flow",
       "group": "At Naya, 2022 to 2026",
       "title": "Naya Flow",
       "art": "flow",
+      "colour": "#3c6e8f",
+      "side": "#274b63",
       "text": "The app people use to reprogram a modular, split keyboard. I designed it, along with the component-driven design system underneath.",
-      "tags": ["UI/UX", "Design system", "Figma"]
+      "tags": ["UI/UX", "Design system", "Figma"],
+      "story": [
+        {
+          "heading": "What it does",
+          "text": [
+            "Each half of the keyboard had a dock for a trackball, a touchpad or a dial, and every key could be changed. Keys also had layers. Think of a custom Shift or Caps Lock that can turn a key into anything, not just its capital letter. Naya Flow is where people set all of that up."
+          ]
+        },
+        {
+          "heading": "What I worked on",
+          "text": [
+            "I designed the app, starting with competitor research into other reprogrammable devices. Underneath it I built and maintained a design system made entirely of components, based on Material Design, and the pipeline that carried designs into the product."
+          ]
+        },
+        {
+          "heading": "Listening to the people using it",
+          "text": [
+            "Early Kickstarter backers became our testers, a few hundred of them. We learned from surveys, Discord polls and calls, support tickets, and regular one-to-one calls, and tracked the problems that kept coming back in one shared database."
+          ]
+        }
+      ],
+      "dark": true
     },
     {
+      "slug": "factory-tests",
       "group": "At Naya, 2022 to 2026",
       "title": "Factory test suite",
       "art": "factory",
+      "colour": "#9cbdd1",
+      "side": "#6b97b2",
       "text": "Quality control software for the production line. I went to Shenzhen to build it with the manufacturer, and it cut warranty replacements.",
-      "tags": ["QA", "Hardware testing"]
+      "tags": ["QA", "Hardware testing"],
+      "story": [
+        {
+          "heading": "What it does",
+          "text": [
+            "Before a keyboard leaves the factory, someone has to know that it works. This is the quality control software our manufacturer in China used to find out."
+          ]
+        },
+        {
+          "heading": "Building it where it’s used",
+          "text": [
+            "When Naya moved to a new manufacturer, I flew to Shenzhen to build the test suite with them. I had already written the product requirements for that move, together with the firmware, electronics and industrial design teams."
+          ]
+        },
+        {
+          "heading": "What changed",
+          "text": [
+            "Fewer customers needed a replacement under warranty. I kept maintaining the software after that first trip."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "technical-writing",
+      "group": "At Naya, 2022 to 2026",
+      "title": "Technical writing",
+      "art": "writing",
+      "text": "The user manual for the Naya Create keyboard, and the product requirements that took it to a new manufacturer.",
+      "tags": ["User manual", "Product requirements", "Document design"],
+      "story": [
+        {
+          "heading": "Naya Create user manual",
+          "text": [
+            "I wrote the manual and designed it too. Naya Create takes some explaining: it’s a split keyboard, each half has a dock for a trackball, a touchpad or a dial, and its layers can change what every key does."
+          ]
+        },
+        {
+          "heading": "Product requirements document",
+          "text": [
+            "When Naya moved to a new manufacturer, what the product had to be needed to be written down in one place. I collected the requirements from the firmware, electronics and industrial design teams and turned them into a PRD, along with the colours, materials and finishes."
+          ]
+        }
+      ],
+      "colour": "#274b63",
+      "side": "#16303f",
+      "dark": true
+    },
+    {
+      "slug": "logo-design",
+      "group": "Design",
+      "title": "Logo design",
+      "art": "logo",
+      "text": "Logos I’ve designed, starting with the one at the top of this page.",
+      "tags": ["Logo design", "Vector drawing"],
+      "story": [
+        {
+          "heading": "The missing piece",
+          "text": [
+            "The logo for this site is a puzzle piece with a cutout in all four sides. That one outline also draws the animation on the home page, the project board and the background of “About me”."
+          ]
+        }
+      ],
+      "colour": "#e8dfc8",
+      "side": "#c4b894"
     }
   ],
-  "about": [
-    "I joined Naya, a keyboard startup, as a UI/UX engineer and became the software engineer too. Along the way I wrote product requirements, designed packaging and the user manual, and trained my replacement.",
-    "I have a BSc in Artificial Intelligence from the University of Groningen, and I speak English and Dutch."
-  ],
+  "cv": {
+    "summary": "A flexible software and UI/UX engineer with four years of experience in a small startup team, where my responsibilities were broad and varied.",
+    "jobs": [
+      {
+        "title": "Software Engineer",
+        "where": "Naya",
+        "when": "2024 to August 2026",
+        "points": [
+          "Stepped into the role when hiring for it didn’t work out, after training my replacement as UI/UX engineer. I stayed involved there as an adviser.",
+          "Built and maintained [Naya Core](/naya-core.html), the daemon that connects an Electron app to the hardware over a serial connection.",
+          "Built and maintained the [quality control software](/factory-tests.html) for our manufacturers in China, which reduced warranty replacements."
+        ]
+      },
+      {
+        "title": "UI/UX Engineer",
+        "where": "Naya",
+        "when": "2022 to 2024",
+        "points": [
+          "Designed [Naya Flow](/naya-flow.html), the app people use to reprogram a modular ergonomic keyboard.",
+          "Built and maintained a fully component-driven design system, based on Material Design, and the pipeline for implementing it.",
+          "Collected requirements from the firmware, electronics and industrial design teams for [the PRD and CMF](/technical-writing.html) behind a move between manufacturers.",
+          "Created packaging designs, wrote and designed [the user manual](/technical-writing.html), and worked on a patent application.",
+          "Ran competitor analyses of reprogrammable computer peripherals.",
+          "Helped the marketing team with a website redesign and Black Friday emails.",
+          "Hired and trained an intern to take over the position."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "BSc Artificial Intelligence",
+        "where": "University of Groningen",
+        "when": "2021"
+      },
+      {
+        "title": "VWO Science (N&T&G)",
+        "where": "Kaj Munk College",
+        "when": "2017"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Code",
+        "list": ["C", "C++ (Qt)", "Python", "SQL", "TypeScript"]
+      },
+      {
+        "name": "Design",
+        "list": [
+          "Figma",
+          "Illustrator",
+          "Inkscape",
+          "Photoshop",
+          "GIMP",
+          "DaVinci Resolve"
+        ]
+      },
+      {
+        "name": "Tools",
+        "list": ["GitHub", "GitHub Actions", "Notion", "Claude Code", "Cursor"]
+      }
+    ],
+    "languages": ["English (native)", "Dutch (C1)"]
+  },
   "stages": [
     {
       "name": "Check",

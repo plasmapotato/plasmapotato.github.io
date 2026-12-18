@@ -1,4 +1,4 @@
-# Bendi's website
+# BenDi's website
 
 [![Pipeline](https://github.com/plasmapotato/plasmapotato.github.io/actions/workflows/pipeline.yml/badge.svg)](https://github.com/plasmapotato/plasmapotato.github.io/actions/workflows/pipeline.yml)
 
@@ -16,7 +16,7 @@ Projects by Benjamin Dinh, on a site that is a project too: <https://plasmapotat
 
 It is all in [`pipeline.yml`](.github/workflows/pipeline.yml).
 
-## The glow experiment
+## A/B testing my portfolio
 
 The contact buttons light up after a delay, and a Bayesian A/B test keeps adjusting that delay.
 
@@ -39,6 +39,9 @@ service, deploys that same build, and checks the live version. Anyone can send i
 1. Create a branch and edit. The words are in [`content/site.json`](content/site.json), the page is in [`src/`](src).
 2. Open a pull request and wait for the checks.
 3. Merge it. The new version goes live by itself.
+
+**Adding a project:** add it to `projects` in [`content/site.json`](content/site.json). It becomes a piece on the board, and its
+`story` becomes a page. Give it a `link` instead if it already has one.
 
 **Undoing a change:** run `git revert <commit>` on a branch and merge that the same way.
 
