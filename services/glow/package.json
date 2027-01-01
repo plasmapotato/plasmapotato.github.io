@@ -3,6 +3,6 @@
   "private": true,
   "description": "Pins the tool that deploys the counter",
   "devDependencies": {
-    "wrangler": "4.174.0"
+    "wrangler": "4.177.0"
   }
 }
